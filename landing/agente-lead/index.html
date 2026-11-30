@@ -9,6 +9,19 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#94b0ab">
 
+<!-- ======================= META PIXEL (Facebook/Instagram Ads) =======================
+     Incolla qui il codice base del pixel fornito da Dario (Business Manager).
+     Lo script in fondo alla pagina chiama già window.fbq('track','Lead',...) da solo
+     appena invia una candidatura: basta che fbq esista in pagina, nessun'altra modifica.
+     ====================================================================================== -->
+
+
+<!-- ======================= GOOGLE TAG (Ads / Analytics) =======================
+     Incolla qui il tag gtag.js (script src + inizializzazione gtag('config', ...)).
+     Lo script in fondo chiama già window.gtag('event','generate_lead',...) da solo.
+     ============================================================================== -->
+
+
 <style>
 /* ==========================================================================
    Il Tuo Immobiliare – Landing recruiting agente
@@ -442,6 +455,8 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 32px); }
 </head>
 
 <body>
+
+<!-- Meta Pixel noscript fallback: incolla qui il tag <noscript><img ...></noscript> se Dario lo fornisce -->
 
 <svg xmlns="http://www.w3.org/2000/svg" hidden>
   <symbol id="i1" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
