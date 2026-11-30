@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Cerchiamo un agente immobiliare con esperienza | Il Tuo Immobiliare</title>
+<meta name="description" content="Il Tuo Immobiliare cerca un agente immobiliare con esperienza a Ranica (BG). Gli incarichi li acquisisce l'agenzia: tu segui clienti, visite e trattative.">
+<!-- Landing di campagna: non indicizzata e non linkata dal menu del sito -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#94b0ab">
+
+<style>
+/* ==========================================================================
+   Il Tuo Immobiliare – Landing recruiting agente
+   Stile allineato a iltuoimmobiliare.it (colori, font, raggi, ombre).
+
+   Sistema:
+   - Spaziature su griglia a 8px (4 · 8 · 12 · 16 · 24 · 32 · 40 · 48 · 64 · 96 · 112)
+   - Scala tipografica fluida con clamp(), interlinea 1–1.15 sui titoli, 1.6–1.65 sui testi
+   - Testi piccoli sempre ≥ 4.5:1 di contrasto (WCAG AA), aree di tocco ≥ 44px
+   ========================================================================== */
+:root {
+  /* Colori brand */
+  --sage: #94b0ab;          /* accento brand: titoli grandi, icone, superfici */
+  --sage-text: #52716b;     /* salvia scurito per testi piccoli e stati attivi (5.3:1 su bianco) */
+  --sage-soft: rgba(148,176,171,.12);
+  --ink: #1a1a1a;
+  --bg-soft: #f8f9fa;
+
+  /* Grigi */
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-500: #6b7280;      /* testo secondario (4.8:1 su bianco) */
+  --gray-600: #4b5563;
+  --red: #b91c1c;
+
+  /* Layout */
+  --gutter: 20px;
+  --section-y: 64px;
+  --head-gap: 32px;
+  --radius-xl: 32px;
+  --header-h: 60px;
+
+  --font: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+h1, h2, h3, h4, p { margin: 0; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; padding: 0; }
+svg { display: block; }
+.ico { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+[hidden] { display: none !important; }
+section[id] { scroll-margin-top: calc(var(--header-h) + 32px); }
+
+:focus-visible { outline: 2px solid var(--sage-text); outline-offset: 3px; border-radius: 4px; }
+[tabindex="-1"]:focus { outline: none; }
+
+.container { width: 100%; max-width: 1200px; margin: 0 auto; }
+.sage { color: var(--sage); }
+
+.skip-link {
+  position: absolute; left: 16px; top: -100px; z-index: 100;
+  padding: 12px 20px; border-radius: 12px;
+  background: var(--ink); color: #fff; font-size: 14px; font-weight: 700;
+}
+.skip-link:focus { top: 16px; }
+
+/* ---------- Header (pill flottante come sul sito) ---------- */
+.site-header {
+  position: fixed; z-index: 50;
+  top: max(12px, env(safe-area-inset-top)); left: 12px; right: 12px;
+  max-width: 896px; margin: 0 auto;
+}
+.site-header__bar {
+  height: var(--header-h); padding: 0 8px 0 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  background: rgba(255,255,255,.94);
+  border: 1px solid var(--gray-100);
+  border-radius: 24px;
+  box-shadow: 0 10px 15px -3px rgba(0,0,0,.05), 0 4px 6px -4px rgba(0,0,0,.05);
+}
+.brand {
+  display: inline-flex; align-items: center; min-height: 44px;
+  font-size: 14px; font-weight: 700; letter-spacing: -0.025em;
+  text-transform: uppercase; white-space: nowrap; color: var(--ink);
+}
+.btn-nav {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 0 20px;
+  font-size: 13px; font-weight: 700;
+  background: var(--ink); color: #fff; border-radius: 16px;
+  transition: background-color .15s ease;
+}
+
+/* ---------- Elementi comuni ---------- */
+.eyebrow {
+  display: block; margin-bottom: 12px;
+  font-size: 12px; line-height: 1.5; font-weight: 700; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--sage-text);
+}
+.h2 {
+  font-size: clamp(32px, 5.2vw, 56px); line-height: 1.05; font-weight: 700;
+  letter-spacing: -0.045em; color: var(--ink);
+}
+.lead {
+  font-size: clamp(17px, 1.6vw, 20px); line-height: 1.6; font-weight: 500;
+  color: var(--gray-500);
+}
+
+.btn {
+  min-height: 56px; padding: 0 32px; width: 100%;
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  border-radius: 20px; font-size: 16px; line-height: 1.2; font-weight: 700;
+  transition: background-color .15s ease, border-color .15s ease, transform .15s ease;
+}
+.btn .ico { flex: none; transition: transform .15s ease; }
+.btn:active { transform: scale(.98); }
+.btn--dark { background: var(--ink); color: #fff; box-shadow: 0 16px 32px -12px rgba(0,0,0,.18); }
+.btn--light { background: #fff; color: var(--ink); border: 2px solid var(--gray-200); }
+
+/* Hover solo dove esiste davvero (niente hover "appiccicoso" su touch) */
+@media (hover: hover) {
+  .btn-nav:hover, .btn--dark:hover { background: var(--sage-text); }
+  .btn--light:hover { background: var(--gray-50); border-color: var(--gray-300); }
+  .btn:hover .ico { transform: translateX(4px); }
+}
+
+/* ---------- 1. Apertura ---------- */
+.hero {
+  padding: calc(var(--header-h) + 44px) var(--gutter) 48px;
+  background: radial-gradient(ellipse 60% 55% at 50% 45%, rgba(148,176,171,.12), transparent 70%) var(--bg-soft);
+  text-align: center;
+}
+.pill {
+  display: inline-flex; align-items: center;
+  padding: 8px 18px; margin-bottom: 24px;
+  background: #fff; border: 1px solid var(--gray-100); border-radius: 9999px;
+  color: var(--sage-text); font-size: 12px; line-height: 1.5; font-weight: 700;
+  letter-spacing: .16em; text-transform: uppercase;
+  box-shadow: 0 1px 2px 0 rgba(0,0,0,.05);
+}
+.hero h1 {
+  max-width: 900px; margin: 0 auto 24px;
+  font-size: clamp(38px, 7.2vw, 80px); line-height: 1; font-weight: 700;
+  letter-spacing: -0.05em; color: var(--ink);
+}
+.hero h1 em { color: var(--sage); font-style: italic; }
+.hero__text {
+  max-width: 640px; margin: 0 auto 32px;
+  font-size: clamp(17px, 1.7vw, 20px); line-height: 1.6; font-weight: 500;
+  letter-spacing: -0.015em; color: var(--gray-500);
+}
+.hero__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.hero__form {
+  width: 100%; max-width: 520px; margin: 0 auto; padding: 24px;
+  background: #fff; border: 1px solid var(--gray-100); border-radius: var(--radius-xl);
+  box-shadow: 0 25px 50px -12px rgba(0,0,0,.1);
+  text-align: left; scroll-margin-top: calc(var(--header-h) + 32px);
+}
+.hero__form-intro {
+  margin-bottom: 20px;
+  font-size: 18px; line-height: 1.35; font-weight: 700; letter-spacing: -0.02em; color: var(--ink);
+}
+.hero__cta { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+.hero__zones {
+  margin: 40px 0 0; padding: 0; list-style: none;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px;
+}
+.hero__zones li {
+  font-size: 12px; line-height: 1.5; font-weight: 700;
+  letter-spacing: .22em; text-transform: uppercase; color: var(--gray-500);
+}
+
+/* ---------- 2. Come lavorerai con noi ---------- */
+.work { padding: var(--section-y) var(--gutter); background: #fff; }
+.work__head { max-width: 720px; margin-bottom: var(--head-gap); }
+.cards { display: grid; grid-template-columns: 1fr; gap: 16px; }
+.card {
+  background: var(--bg-soft); padding: 28px 24px 32px;
+  border-radius: var(--radius-xl); border: 1px solid var(--gray-100);
+  transition: background-color .4s ease, box-shadow .4s ease;
+}
+.card__icon {
+  width: 56px; height: 56px; margin-bottom: 24px;
+  display: flex; align-items: center; justify-content: center;
+  background: #fff; border-radius: 16px; color: var(--sage);
+  box-shadow: 0 1px 2px 0 rgba(0,0,0,.05);
+  transition: transform .4s ease;
+}
+.card h3 {
+  margin-bottom: 12px;
+  font-size: clamp(20px, 2vw, 24px); line-height: 1.2; font-weight: 700; letter-spacing: -0.025em;
+}
+.card p { color: var(--gray-500); font-weight: 500; line-height: 1.65; }
+@media (hover: hover) {
+  .card:hover { background: #fff; box-shadow: 0 25px 50px -12px rgba(148,176,171,.2); }
+  .card:hover .card__icon { transform: scale(1.08); }
+}
+
+/* ---------- 3. Mini-gioco ---------- */
+.game { padding: var(--section-y) var(--gutter); background: var(--bg-soft); }
+.game__head { max-width: 640px; margin: 0 auto var(--head-gap); text-align: center; }
+.game__head .h2 { margin-bottom: 16px; }
+.quiz {
+  max-width: 720px; margin: 0 auto;
+  background: #fff; border: 1px solid var(--gray-100); border-radius: var(--radius-xl);
+  padding: 24px 20px; box-shadow: 0 1px 2px 0 rgba(0,0,0,.05);
+}
+.quiz__top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.quiz__step { font-size: 12px; line-height: 1.5; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--gray-500); }
+.quiz__dots { display: flex; gap: 6px; }
+.quiz__dots i { width: 24px; height: 4px; border-radius: 9999px; background: var(--gray-200); transition: background-color .3s ease; }
+.quiz__dots i.is-on { background: var(--sage); }
+.quiz__q {
+  font-size: clamp(24px, 3.6vw, 36px); line-height: 1.12; font-weight: 700; letter-spacing: -0.035em;
+  margin-bottom: 24px;
+}
+.quiz__opts {
+  display: grid; grid-template-columns: 1fr; gap: 6px;
+  padding: 6px; background: var(--gray-100); border-radius: 18px;
+}
+.opt {
+  min-height: 52px; padding: 12px 16px;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  border-radius: 12px; font-size: 15px; line-height: 1.2; font-weight: 700; color: var(--gray-600);
+  transition: background-color .2s ease, color .2s ease, box-shadow .2s ease;
+}
+.opt:disabled { cursor: default; }
+.opt .ico { display: none; flex: none; }
+@media (hover: hover) {
+  .opt:hover:not(:disabled) { background: #fff; color: var(--ink); box-shadow: 0 4px 6px -1px rgba(148,176,171,.2); }
+}
+.opt:active:not(:disabled) { background: #fff; }
+.opt.is-correct {
+  background: #fff; color: var(--ink);
+  box-shadow: 0 4px 6px -1px rgba(148,176,171,.2), 0 0 0 1.5px var(--sage);
+}
+.opt.is-correct .ico { display: block; color: var(--sage-text); }
+.opt.is-wrong { color: var(--gray-500); text-decoration: line-through; }
+.quiz__answer {
+  margin-top: 16px; padding: 20px;
+  background: var(--sage-soft); border-radius: 20px;
+  animation: fadeUp .3s ease both;
+}
+.quiz__answer strong { display: block; font-size: 18px; line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 4px; }
+.quiz__answer p { color: var(--gray-600); font-weight: 500; line-height: 1.6; }
+.quiz__foot {
+  margin-top: 16px; display: flex; flex-direction: column-reverse; align-items: center; gap: 4px;
+}
+.link {
+  display: inline-flex; align-items: center; min-height: 44px;
+  font-size: 14px; font-weight: 700; color: var(--sage-text);
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px;
+  transition: color .15s ease;
+}
+@media (hover: hover) { .link:hover { color: var(--ink); } }
+
+/* ---------- 4. Modulo ---------- */
+.apply { padding: var(--section-y) var(--gutter); background: #fff; }
+.apply__box {
+  background: #fff; border: 1px solid var(--gray-100); border-radius: var(--radius-xl);
+  overflow: hidden; box-shadow: 0 1px 2px 0 rgba(0,0,0,.05);
+  display: grid; grid-template-columns: 1fr;
+  /* Su mobile: titolo → modulo → contatti (il modulo arriva subito) */
+  grid-template-areas: "info" "form" "contacts";
+}
+.apply__info { grid-area: info; padding: 32px 24px 24px; }
+.apply__info .h2 { margin-bottom: 16px; }
+.apply__info p { font-size: 17px; line-height: 1.65; color: var(--gray-500); max-width: 52ch; }
+
+.apply__form { grid-area: form; background: var(--bg-soft); padding: 24px; border-top: 1px solid var(--gray-100); }
+.form { display: grid; gap: 20px; }
+.field { display: grid; gap: 8px; }
+.field label {
+  padding: 0 4px; font-size: 12px; line-height: 1.4; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--gray-600);
+}
+.field__wrap { position: relative; }
+.field__wrap .ico {
+  position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+  color: var(--gray-500); pointer-events: none; transition: color .15s ease;
+}
+.field__wrap:focus-within .ico { color: var(--sage-text); }
+.field input {
+  width: 100%; height: 56px; padding: 0 16px 0 48px;
+  font: inherit; font-size: 16px; color: var(--ink);
+  background: #fff; border: 1px solid var(--gray-300); border-radius: 16px;
+  box-shadow: 0 1px 2px 0 rgba(0,0,0,.05);
+  outline: none; transition: border-color .15s ease, box-shadow .15s ease;
+  -webkit-appearance: none; appearance: none;
+}
+.field input::placeholder { color: var(--gray-500); opacity: 1; }
+.field input:focus { border-color: var(--sage-text); box-shadow: 0 0 0 3px rgba(148,176,171,.35); }
+.field.has-error input { border-color: var(--red); }
+.field.has-error input:focus { box-shadow: 0 0 0 3px rgba(185,28,28,.15); }
+.field__error {
+  display: flex; align-items: center; gap: 6px;
+  padding: 0 4px; font-size: 13px; line-height: 1.4; font-weight: 600; color: var(--red);
+}
+.hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.form__actions { display: grid; gap: 4px; justify-items: center; margin-top: 4px; }
+.btn-submit { border-radius: 16px; }
+.btn-submit:disabled { opacity: .65; cursor: wait; }
+.form__error {
+  padding: 14px 16px; border-radius: 16px;
+  background: #fef2f2; color: #991b1b; font-size: 14px; line-height: 1.5; font-weight: 500;
+}
+
+.thanks { text-align: center; padding: 16px 0; animation: fadeUp .4s ease both; }
+.thanks__icon {
+  width: 64px; height: 64px; margin: 0 auto 24px; border-radius: 9999px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--sage-soft); color: var(--sage-text);
+}
+.thanks h3 { font-size: clamp(24px, 3vw, 32px); line-height: 1.12; font-weight: 700; letter-spacing: -0.035em; margin-bottom: 12px; }
+.thanks p { color: var(--gray-500); font-size: 17px; line-height: 1.6; max-width: 400px; margin: 0 auto; }
+.thanks__demo {
+  margin-top: 24px !important; padding: 12px 16px; border-radius: 12px;
+  background: #fffbeb; color: #92400e !important; font-size: 13px !important; font-weight: 600;
+}
+
+.contacts {
+  grid-area: contacts; display: grid; gap: 20px; align-content: start;
+  padding: 24px 24px 32px; border-top: 1px solid var(--gray-100);
+}
+.contact { display: flex; align-items: center; gap: 16px; }
+.contact__icon {
+  flex: none; width: 48px; height: 48px; border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--sage-soft); color: var(--sage-text);
+}
+.contact__label { font-size: 12px; line-height: 1.5; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gray-500); }
+.contact__value { font-size: 17px; line-height: 1.4; font-weight: 700; color: var(--ink); }
+.contact__value a { display: inline-flex; align-items: center; min-height: 44px; }
+.contact:has(a) .contact__label { margin-bottom: -8px; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: #fff; border-top: 1px solid var(--gray-100);
+  padding: 48px var(--gutter) calc(32px + env(safe-area-inset-bottom));
+}
+.footer__grid { display: grid; grid-template-columns: 1fr; gap: 32px; margin-bottom: 32px; }
+.footer__about { margin: 8px 0 0; max-width: 384px; font-size: 14px; line-height: 1.65; color: var(--gray-500); }
+.footer__title { font-size: 12px; line-height: 1.5; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gray-500); margin-bottom: 4px; }
+.footer__nav { display: grid; }
+.footer__nav > * {
+  display: flex; align-items: center; min-height: 44px;
+  font-size: 14px; font-weight: 600; color: var(--gray-600); transition: color .15s ease;
+}
+.footer__bottom {
+  padding-top: 24px; border-top: 1px solid var(--gray-100);
+  font-size: 13px; line-height: 1.5; color: var(--gray-500);
+}
+@media (hover: hover) {
+  .footer__nav a:hover { color: var(--sage-text); }
+}
+
+/* ---------- Animazioni ---------- */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* ---------- ≥ 640px ---------- */
+@media (min-width: 640px) {
+  .btn { width: auto; }
+  .hero__cta { flex-direction: row; gap: 16px; }
+  .quiz__opts { grid-template-columns: repeat(3, 1fr); }
+  .quiz__foot { flex-direction: row; justify-content: space-between; gap: 16px; min-height: 56px; }
+  .form__actions .btn { width: 100%; }
+}
+
+/* ---------- ≥ 768px ---------- */
+@media (min-width: 768px) {
+  :root { --gutter: 32px; --section-y: 96px; --head-gap: 48px; --radius-xl: 40px; --header-h: 64px; }
+  .site-header { top: 16px; left: 16px; right: 16px; }
+  .site-header__bar { padding: 0 10px 0 28px; }
+  .brand { font-size: 18px; }
+  .btn { min-height: 60px; padding: 0 40px; border-radius: 24px; }
+  .btn-submit { border-radius: 16px; }
+  .hero { padding: calc(var(--header-h) + 64px) var(--gutter) 72px; }
+  .hero__grid { gap: 56px; }
+  .hero__form { padding: 40px; }
+  .pill { margin-bottom: 32px; }
+  .hero h1 { margin-bottom: 28px; line-height: .98; }
+  .hero__text { margin-bottom: 40px; }
+  .hero__zones { margin-top: 56px; gap: 8px 48px; }
+  .cards { gap: 24px; }
+  .card { padding: 36px 32px 40px; }
+  .card__icon { width: 64px; height: 64px; margin-bottom: 28px; }
+  .quiz { padding: 40px; }
+  .quiz__top { margin-bottom: 20px; }
+  .quiz__q { margin-bottom: 28px; }
+  .quiz__answer { margin-top: 20px; padding: 24px; }
+  .quiz__foot { margin-top: 20px; }
+  .apply__info { padding: 48px 48px 32px; }
+  .apply__form { padding: 48px; }
+  .contacts { padding: 32px 48px 48px; grid-template-columns: 1fr 1fr; }
+  .site-footer { padding: 64px var(--gutter) 40px; }
+  .footer__grid { grid-template-columns: 5fr 4fr 3fr; gap: 48px; margin-bottom: 40px; }
+}
+
+/* ---------- ≥ 1024px ---------- */
+@media (min-width: 1024px) {
+  :root { --section-y: 112px; --head-gap: 56px; }
+  /* Hero a due colonne: testo a sinistra, modulo a destra */
+  .hero { text-align: left; padding-top: calc(var(--header-h) + 56px); }
+  .hero__grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 64px; align-items: center; }
+  .hero h1 { margin: 0 0 24px; max-width: none; font-size: clamp(46px, 4.6vw, 64px); line-height: 1; }
+  .hero__text { margin: 0 0 32px; max-width: 56ch; }
+  .hero__cta, .hero__zones { justify-content: flex-start; }
+  .hero__zones { margin-top: 40px; gap: 8px 32px; }
+  .hero__form { max-width: none; margin: 0; padding: 36px; }
+  .cards { grid-template-columns: repeat(3, 1fr); }
+  .apply__box {
+    grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr;
+    grid-template-areas: "info form" "contacts form";
+  }
+  .apply__info { padding: 64px 64px 40px; }
+  .apply__form { padding: 64px; border-top: 0; border-left: 1px solid var(--gray-100); display: flex; flex-direction: column; justify-content: center; }
+  .contacts { padding: 0 64px 64px; border-top: 0; grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" hidden>
+  <symbol id="i1" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i2" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/></symbol>
+  <symbol id="i3" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
+  <symbol id="i4" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></symbol>
+  <symbol id="i5" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i6" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="i7" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i8" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+</svg>
+
+<a href="#contenuto" class="skip-link">Vai al contenuto</a>
+
+<!-- ======================= HEADER ======================= -->
+<header class="site-header">
+  <div class="site-header__bar">
+    <a href="/" class="brand" aria-label="Il Tuo Immobiliare – Home">IL TUO&nbsp;<span class="sage">IMMOBILIARE</span></a>
+    <a href="#candidatura-hero" class="btn-nav" id="nav-cta">Candidati</a>
+  </div>
+</header>
+
+<main id="contenuto">
+
+  <!-- ======================= 1. APERTURA ======================= -->
+  <section class="hero">
+    <div class="container hero__grid">
+
+      <div class="hero__copy">
+        <p class="pill">Ranica · Bergamo</p>
+        <h1>Cerchiamo un agente immobiliare <em>con esperienza.</em></h1>
+        <p class="hero__text">Siamo Matteo e Gabriele, i soci di Il Tuo Immobiliare. Nella nostra agenzia gli incarichi li acquisiamo noi e te li affidiamo. Hai una segretaria dedicata che organizza gli appuntamenti e segue le pratiche. Tu incontri i clienti, conduci le visite e gestisci le trattative.</p>
+        <div class="hero__cta">
+          <a href="#candidatura-hero" class="btn btn--dark" data-focus="h-nome">
+            Candidati
+            <svg class="ico" width="20" height="20" stroke-width="2" aria-hidden="true"><use href="#i1"/></svg>
+          </a>
+          <a href="#come-lavoriamo" class="btn btn--light">Scopri come lavoriamo</a>
+        </div>
+        <ul class="hero__zones" aria-label="Zone di lavoro">
+          <li>Bergamo città</li>
+          <li>Valle Seriana</li>
+          <li>Hinterland</li>
+        </ul>
+      </div>
+
+      <div class="hero__form" id="candidatura-hero">
+        <p class="hero__form-intro">Lasciaci il tuo recapito e indicaci la zona che segui.</p>
+      <form class="form js-form" data-pos="hero" novalidate>
+
+        <div class="field">
+          <label for="h-nome">Nome e cognome</label>
+          <div class="field__wrap">
+            <svg class="ico" width="18" height="18" stroke-width="2" aria-hidden="true"><use href="#i6"/></svg>
+            <input id="h-nome" name="nome" type="text" autocomplete="name" autocapitalize="words" placeholder="Il tuo nome e cognome" required aria-describedby="he-nome">
+          </div>
+          <span class="field__error" id="he-nome" hidden>Inserisci nome e cognome.</span>
+        </div>
+
+        <div class="field">
+          <label for="h-telefono">Telefono</label>
+          <div class="field__wrap">
+            <svg class="ico" width="18" height="18" stroke-width="2" aria-hidden="true"><use href="#i7"/></svg>
+            <input id="h-telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="Il numero a cui possiamo chiamarti" required aria-describedby="he-telefono">
+          </div>
+          <span class="field__error" id="he-telefono" hidden>Inserisci un numero di telefono valido.</span>
+        </div>
+
+        <div class="field">
+          <label for="h-zona">In quale zona lavori?</label>
+          <div class="field__wrap">
+            <svg class="ico" width="18" height="18" stroke-width="2" aria-hidden="true"><use href="#i8"/></svg>
+            <input id="h-zona" name="zona" type="text" placeholder="Es. Bergamo città e prima Valle Seriana" required aria-describedby="he-zona">
+          </div>
+          <span class="field__error" id="he-zona" hidden>Indicaci la zona in cui lavori.</span>
+        </div>
+
+        <!-- Honeypot anti-spam: invisibile agli utenti -->
+        <div class="hp" aria-hidden="true">
+          <label for="h-sito">Non compilare questo campo</label>
+          <input id="h-sito" name="sito_web" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="form__error" role="alert" hidden>Non siamo riusciti a inviare la candidatura. Riprova tra poco oppure chiamaci al +39 375 822 7321.</div>
+
+        <div class="form__actions">
+          <button type="submit" class="btn btn--dark btn-submit">Invia candidatura</button>
+          <a href="https://iltuoimmobiliare.it/privacy" target="_blank" rel="noopener" class="link">Leggi l’informativa sulla privacy</a>
+        </div>
+      </form>
+
+      <div class="thanks" role="status" tabindex="-1" hidden>
+        <div class="thanks__icon">
+          <svg class="ico" width="28" height="28" stroke-width="2.5" aria-hidden="true"><use href="#i5"/></svg>
+        </div>
+        <h3>Abbiamo ricevuto la tua candidatura.</h3>
+        <p>Grazie per il tuo interesse. La nostra segreteria ti chiamerà al numero che hai indicato per un primo confronto.</p>
+        <p class="thanks__demo" hidden>ANTEPRIMA: il modulo non è ancora collegato alla segreteria (CONFIG.endpoint vuoto). Nessun dato è stato inviato.</p>
+      </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================= 2. COME LAVORERAI CON NOI ======================= -->
+  <section class="work" id="come-lavoriamo">
+    <div class="container">
+      <div class="work__head">
+        <span class="eyebrow">Il ruolo</span>
+        <h2 class="h2">Come lavorerai con noi.</h2>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <div class="card__icon">
+            <svg class="ico" width="28" height="28" stroke-width="1.5" aria-hidden="true"><use href="#i2"/></svg>
+          </div>
+          <h3>Gli incarichi arrivano dall’agenzia</h3>
+          <p>Troviamo i proprietari che vogliono vendere casa e acquisiamo l’incarico. Quando te lo affidiamo, il proprietario ha già scelto di lavorare con noi. Il tuo lavoro comincia da lì, senza ricerca porta a porta.</p>
+        </article>
+
+        <article class="card">
+          <div class="card__icon">
+            <svg class="ico" width="28" height="28" stroke-width="1.5" aria-hidden="true"><use href="#i3"/></svg>
+          </div>
+          <h3>Pubblicità e ufficio sono a carico nostro</h3>
+          <p>Ci occupiamo della pubblicità degli immobili e dei materiali per promuoverli. Anche l’affitto e le spese dell’ufficio sono a carico dell’agenzia.</p>
+        </article>
+
+        <article class="card">
+          <div class="card__icon">
+            <svg class="ico" width="28" height="28" stroke-width="1.5" aria-hidden="true"><use href="#i4"/></svg>
+          </div>
+          <h3>Una segretaria segue pratiche e appuntamenti</h3>
+          <p>Hai una persona dedicata che gestisce le pratiche e fissa gli appuntamenti. Puoi dedicare il tuo tempo alle visite, al confronto con proprietari e acquirenti e alle trattative.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= 3. MINI-GIOCO ======================= -->
+  <section class="game" id="chi-lo-fa">
+    <div class="container">
+      <div class="game__head">
+        <span class="eyebrow">Mini-gioco</span>
+        <h2 class="h2">Chi lo fa?</h2>
+        <p class="lead">Mettiamoci un attimo nei tuoi panni. Domani inizi a lavorare con noi: chi si occupa di cosa?</p>
+      </div>
+
+      <div class="quiz" id="quiz">
+        <div class="quiz__top">
+          <span class="quiz__step" id="quiz-step">Domanda 1 di 3</span>
+          <div class="quiz__dots" id="quiz-dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i></div>
+        </div>
+
+        <h3 class="quiz__q" id="quiz-q" tabindex="-1">Chi acquisisce l’incarico?</h3>
+
+        <div class="quiz__opts" id="quiz-opts" role="group" aria-labelledby="quiz-q">
+          <button type="button" class="opt" data-key="agenzia">
+            <svg class="ico" width="16" height="16" stroke-width="3" aria-hidden="true"><use href="#i5"/></svg>
+            L’agenzia
+          </button>
+          <button type="button" class="opt" data-key="segretaria">
+            <svg class="ico" width="16" height="16" stroke-width="3" aria-hidden="true"><use href="#i5"/></svg>
+            La segretaria
+          </button>
+          <button type="button" class="opt" data-key="tu">
+            <svg class="ico" width="16" height="16" stroke-width="3" aria-hidden="true"><use href="#i5"/></svg>
+            Tu
+          </button>
+        </div>
+
+        <div class="quiz__answer" id="quiz-answer" aria-live="polite" hidden>
+          <strong id="quiz-answer-who"></strong>
+          <p id="quiz-answer-text"></p>
+        </div>
+
+        <div class="quiz__foot">
+          <a href="#candidatura" class="link">Vai al modulo</a>
+          <button type="button" class="btn btn--dark" id="quiz-next" hidden>
+            <span id="quiz-next-label">Avanti</span>
+            <svg class="ico" width="20" height="20" stroke-width="2" aria-hidden="true"><use href="#i1"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= 4. MODULO ======================= -->
+  <section class="apply" id="candidatura">
+    <div class="container">
+      <div class="apply__box">
+
+        <div class="apply__info">
+          <span class="eyebrow">Candidatura</span>
+          <h2 class="h2">Parliamone.</h2>
+          <p>Lavori già come agente immobiliare a Bergamo, nella prima Valle Seriana o nella prima cintura della città? Lasciaci il tuo recapito e indicaci la zona che segui. La nostra segreteria riceverà la candidatura e ti chiamerà per un primo contatto. Il passo successivo è un colloquio con noi per conoscerci e parlare del ruolo.</p>
+        </div>
+
+        <div class="apply__form">
+          <form class="form js-form" data-pos="fondo" novalidate>
+
+            <div class="field">
+              <label for="f-nome">Nome e cognome</label>
+              <div class="field__wrap">
+                <svg class="ico" width="18" height="18" stroke-width="2" aria-hidden="true"><use href="#i6"/></svg>
+                <input id="f-nome" name="nome" type="text" autocomplete="name" autocapitalize="words" placeholder="Il tuo nome e cognome" required aria-describedby="e-nome">
+              </div>
+              <span class="field__error" id="e-nome" hidden>Inserisci nome e cognome.</span>
+            </div>
+
+            <div class="field">
+              <label for="f-telefono">Telefono</label>
+              <div class="field__wrap">
+                <svg class="ico" width="18" height="18" stroke-width="2" aria-hidden="true"><use href="#i7"/></svg>
+                <input id="f-telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="Il numero a cui possiamo chiamarti" required aria-describedby="e-telefono">
+              </div>
+              <span class="field__error" id="e-telefono" hidden>Inserisci un numero di telefono valido.</span>
+            </div>
+
+            <div class="field">
+              <label for="f-zona">In quale zona lavori?</label>
+              <div class="field__wrap">
+                <svg class="ico" width="18" height="18" stroke-width="2" aria-hidden="true"><use href="#i8"/></svg>
+                <input id="f-zona" name="zona" type="text" placeholder="Es. Bergamo città e prima Valle Seriana" required aria-describedby="e-zona">
+              </div>
+              <span class="field__error" id="e-zona" hidden>Indicaci la zona in cui lavori.</span>
+            </div>
+
+            <!-- Honeypot anti-spam: invisibile agli utenti -->
+            <div class="hp" aria-hidden="true">
+              <label for="f-sito">Non compilare questo campo</label>
+              <input id="f-sito" name="sito_web" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="form__error" role="alert" hidden>Non siamo riusciti a inviare la candidatura. Riprova tra poco oppure chiamaci al +39 375 822 7321.</div>
+
+            <div class="form__actions">
+              <button type="submit" class="btn btn--dark btn-submit">Invia candidatura</button>
+              <a href="https://iltuoimmobiliare.it/privacy" target="_blank" rel="noopener" class="link">Leggi l’informativa sulla privacy</a>
+            </div>
+          </form>
+
+          <div class="thanks" role="status" tabindex="-1" hidden>
+            <div class="thanks__icon">
+              <svg class="ico" width="28" height="28" stroke-width="2.5" aria-hidden="true"><use href="#i5"/></svg>
+            </div>
+            <h3>Abbiamo ricevuto la tua candidatura.</h3>
+            <p>Grazie per il tuo interesse. La nostra segreteria ti chiamerà al numero che hai indicato per un primo confronto.</p>
+            <p class="thanks__demo" hidden>ANTEPRIMA: il modulo non è ancora collegato alla segreteria (CONFIG.endpoint vuoto). Nessun dato è stato inviato.</p>
+          </div>
+        </div>
+
+        <div class="contacts">
+          <div class="contact">
+            <div class="contact__icon">
+              <svg class="ico" width="20" height="20" stroke-width="2" aria-hidden="true"><use href="#i7"/></svg>
+            </div>
+            <div>
+              <p class="contact__label">Telefono</p>
+              <p class="contact__value"><a href="tel:+393758227321">+39 375 822 7321</a></p>
+            </div>
+          </div>
+          <div class="contact">
+            <div class="contact__icon">
+              <svg class="ico" width="20" height="20" stroke-width="2" aria-hidden="true"><use href="#i8"/></svg>
+            </div>
+            <div>
+              <p class="contact__label">Sede</p>
+              <p class="contact__value">Piazza Italia 25, Ranica (BG)</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ======================= FOOTER ======================= -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <p class="brand">IL TUO&nbsp;<span class="sage">IMMOBILIARE</span></p>
+        <p class="footer__about">L'immobiliare a Bergamo che rivoluziona il mercato con il metodo a zero provvigioni per chi vende. Qualità, trasparenza e innovazione digitale.</p>
+      </div>
+
+      <div>
+        <h4 class="footer__title">Contatti</h4>
+        <div class="footer__nav">
+          <span>Piazza Italia 25, Ranica (BG)</span>
+          <a href="tel:+393758227321">+39 375 822 7321</a>
+          <a href="mailto:info@iltuoimmobiliare.it">info@iltuoimmobiliare.it</a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="footer__title">Informazioni legali</h4>
+        <nav class="footer__nav" aria-label="Informazioni legali">
+          <a href="https://iltuoimmobiliare.it/privacy">Privacy Policy</a>
+          <a href="https://iltuoimmobiliare.it/cookies">Cookie Policy</a>
+          <a href="https://iltuoimmobiliare.it/terms">Termini di servizio</a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="footer__bottom">© <span id="year">2026</span> Il Tuo Immobiliare. Tutti i diritti riservati.</div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ==========================================================================
+     CONFIGURAZIONE MODULO
+     endpoint: URL che riceve la candidatura in POST (JSON) e la gira alla
+               segreteria (es. Supabase Edge Function, webhook, Formspree...).
+     headers:  eventuali header aggiuntivi (es. apikey / Authorization).
+     Finché endpoint è vuoto la pagina funziona in ANTEPRIMA: mostra la
+     conferma con un avviso giallo e non invia nulla.
+     ========================================================================== */
+  var CONFIG = {
+    endpoint: 'https://xzdazmzjltxsxyqokxdh.supabase.co/functions/v1/landing-agente-lead',
+    headers: {}
+  };
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* ---------- Mini-gioco "Chi lo fa?" ---------- */
+  var QUESTIONS = [
+    { q: 'Chi acquisisce l’incarico?', correct: 'agenzia', who: 'L’agenzia.',
+      text: 'Troviamo noi chi vuole vendere e ti affidiamo l’incarico già acquisito.' },
+    { q: 'Chi fissa le visite?', correct: 'segretaria', who: 'La segretaria.',
+      text: 'Organizza gli appuntamenti. Tu incontri i clienti.' },
+    { q: 'Chi conduce la trattativa?', correct: 'tu', who: 'Tu.',
+      text: 'Raccogli la proposta, la discuti con il proprietario e accompagni le parti verso un accordo.' }
+  ];
+  var qi = 0;
+  var elStep = document.getElementById('quiz-step');
+  var elDots = document.getElementById('quiz-dots').children;
+  var elQ = document.getElementById('quiz-q');
+  var elOpts = document.querySelectorAll('#quiz-opts .opt');
+  var elAnswer = document.getElementById('quiz-answer');
+  var elWho = document.getElementById('quiz-answer-who');
+  var elText = document.getElementById('quiz-answer-text');
+  var elNext = document.getElementById('quiz-next');
+  var elNextLabel = document.getElementById('quiz-next-label');
+
+  function renderQuestion() {
+    var item = QUESTIONS[qi];
+    elStep.textContent = 'Domanda ' + (qi + 1) + ' di ' + QUESTIONS.length;
+    for (var i = 0; i < elDots.length; i++) elDots[i].classList.toggle('is-on', i <= qi);
+    elQ.textContent = item.q;
+    elOpts.forEach(function (b) {
+      b.disabled = false;
+      b.classList.remove('is-correct', 'is-wrong');
+    });
+    elAnswer.hidden = true;
+    elNext.hidden = true;
+  }
+
+  elOpts.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var item = QUESTIONS[qi];
+      elOpts.forEach(function (b) {
+        b.disabled = true;
+        if (b.dataset.key === item.correct) b.classList.add('is-correct');
+        else if (b === btn) b.classList.add('is-wrong');
+      });
+      elWho.textContent = item.who;
+      elText.textContent = item.text;
+      elAnswer.hidden = false;
+      elNextLabel.textContent = (qi === QUESTIONS.length - 1) ? 'Candidati' : 'Avanti';
+      elNext.hidden = false;
+      elNext.focus(); // il focus non resta su un pulsante disabilitato
+    });
+  });
+
+  elNext.addEventListener('click', function () {
+    if (qi < QUESTIONS.length - 1) {
+      qi++;
+      renderQuestion();
+      elQ.focus({ preventScroll: true }); // annuncia la nuova domanda
+    } else {
+      goToForm(document.getElementById('candidatura'), 'f-nome');
+    }
+  });
+
+  /* ---------- Collegamenti ai moduli ---------- */
+  function goToForm(target, fieldId) {
+    target.scrollIntoView();
+    var field = document.getElementById(fieldId);
+    if (field && !field.closest('[hidden]')) field.focus({ preventScroll: true });
+  }
+
+  // "Candidati" della hero: porta al modulo accanto e mette il cursore nel primo campo
+  document.querySelectorAll('[data-focus]').forEach(function (link) {
+    link.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      goToForm(document.querySelector(link.getAttribute('href')), link.dataset.focus);
+    });
+  });
+
+  // "Candidati" dell'header: va al modulo più vicino (hero se è ancora a schermo, altrimenti quello in fondo)
+  var heroForm = document.getElementById('candidatura-hero');
+  document.getElementById('nav-cta').addEventListener('click', function (ev) {
+    ev.preventDefault();
+    if (heroForm.getBoundingClientRect().bottom > 120) goToForm(heroForm, 'h-nome');
+    else goToForm(document.getElementById('candidatura'), 'f-nome');
+  });
+
+  /* ---------- Moduli candidatura (hero + fondo pagina, stessa logica) ---------- */
+  var FIELDS = ['nome', 'telefono', 'zona'];
+  var RULES = {
+    nome: function (v) { return v.trim().length >= 3; },
+    telefono: function (v) {
+      var digits = v.replace(/\D/g, '');
+      return /^[+\d\s().\/-]+$/.test(v.trim()) && digits.length >= 8 && digits.length <= 15;
+    },
+    zona: function (v) { return v.trim().length >= 2; }
+  };
+  var forms = document.querySelectorAll('.js-form');
+
+  function setError(input, on) {
+    var field = input.closest('.field');
+    field.classList.toggle('has-error', on);
+    field.querySelector('.field__error').hidden = !on;
+    input.setAttribute('aria-invalid', on ? 'true' : 'false');
+  }
+
+  // A invio riuscito la conferma sostituisce ENTRAMBI i moduli (niente doppie candidature)
+  function showThanks(sentForm, isDemo) {
+    forms.forEach(function (f) {
+      var thanks = f.parentElement.querySelector('.thanks');
+      f.hidden = true;
+      thanks.querySelector('.thanks__demo').hidden = !isDemo;
+      thanks.hidden = false;
+    });
+    var box = sentForm.parentElement.querySelector('.thanks');
+    box.scrollIntoView({ block: 'center' });
+    box.focus({ preventScroll: true });
+    // Tracciamento conversione (solo invii reali, e solo se i tag sono presenti in pagina)
+    if (!isDemo) {
+      if (typeof window.fbq === 'function') window.fbq('track', 'Lead', { content_name: 'Candidatura agente' });
+      if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { form: 'candidatura_agente' });
+    }
+  }
+
+  forms.forEach(function (form) {
+    var btnSubmit = form.querySelector('.btn-submit');
+    var boxError = form.querySelector('.form__error');
+
+    function checkField(name) {
+      var ok = RULES[name](form[name].value);
+      setError(form[name], !ok);
+      return ok;
+    }
+
+    FIELDS.forEach(function (n) {
+      // Errore mostrato all'uscita dal campo (solo se compilato), tolto appena torna valido
+      form[n].addEventListener('blur', function () { if (this.value.trim()) checkField(n); });
+      form[n].addEventListener('input', function () {
+        if (this.closest('.field').classList.contains('has-error') && RULES[n](this.value)) setError(this, false);
+      });
+    });
+
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      boxError.hidden = true;
+      if (form.sito_web.value) { // bot: finta conferma, nessun invio
+        form.hidden = true;
+        form.parentElement.querySelector('.thanks').hidden = false;
+        return;
+      }
+
+      var firstBad = null;
+      FIELDS.forEach(function (n) { if (!checkField(n) && !firstBad) firstBad = form[n]; });
+      if (firstBad) { firstBad.focus(); return; }
+
+      var params = new URLSearchParams(window.location.search);
+      var payload = {
+        nome: form.nome.value.trim(),
+        telefono: form.telefono.value.trim(),
+        zona: form.zona.value.trim(),
+        origine: 'Landing recruiting agente',
+        modulo: form.dataset.pos, // "hero" oppure "fondo"
+        pagina: window.location.origin + window.location.pathname,
+        utm_source: params.get('utm_source') || '',
+        utm_medium: params.get('utm_medium') || '',
+        utm_campaign: params.get('utm_campaign') || '',
+        utm_content: params.get('utm_content') || '',
+        inviato_il: new Date().toISOString()
+      };
+
+      if (!CONFIG.endpoint) {
+        console.warn('[Landing recruiting] CONFIG.endpoint non impostato: candidatura NON inviata.', payload);
+        showThanks(form, true);
+        return;
+      }
+
+      btnSubmit.disabled = true;
+      btnSubmit.textContent = 'Invio in corso…';
+
+      var headers = { 'Content-Type': 'application/json', 'Accept': 'application/json' };
+      Object.keys(CONFIG.headers || {}).forEach(function (k) { headers[k] = CONFIG.headers[k]; });
+
+      fetch(CONFIG.endpoint, { method: 'POST', headers: headers, body: JSON.stringify(payload) })
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          showThanks(form, false);
+        })
+        .catch(function (err) {
+          console.error('[Landing recruiting] Invio fallito:', err);
+          boxError.hidden = false;
+          btnSubmit.disabled = false;
+          btnSubmit.textContent = 'Invia candidatura';
+        });
+    });
+  });
+})();
+</script>
+</body>
+</html>
