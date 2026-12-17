@@ -9,6 +9,9 @@ interface CandidaturaPayload {
   nome?: string;
   telefono?: string;
   zona?: string;
+  eta?: string;
+  patentino?: string;
+  esperienza?: string;
   origine?: string;
   modulo?: string;
   pagina?: string;
@@ -23,6 +26,9 @@ interface CandidaturaPayload {
 const FIELD_LABELS: Record<string, string> = {
   telefono: "Telefono",
   zona: "Zona di lavoro",
+  eta: "Età",
+  patentino: "Patentino",
+  esperienza: "Esperienza come agente",
   origine: "Origine",
   modulo: "Modulo compilato",
   pagina: "Pagina",
